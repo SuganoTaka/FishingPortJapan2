@@ -17,11 +17,16 @@ export default function Page() {
   const windtideUrl =
     process.env.WINDTIDE_URL || process.env.NEXT_PUBLIC_WINDTIDE_URL || "";
 
+  // ノット手帖（別プロジェクト STFK）の公開パス
+  const notebookUrl =
+    process.env.NOTEBOOK_URL || process.env.NEXT_PUBLIC_NOTEBOOK_URL || "/fishing-knots/index.html";
+
   return (
     <AppShell
       googleApiKey={googleApiKey}
       googleMapId={googleMapId}
       windtideUrl={windtideUrl}
+      notebookUrl={notebookUrl}
     />
   );
 }

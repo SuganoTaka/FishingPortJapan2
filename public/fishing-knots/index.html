@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ノット手帖 | フィッシングノット手順ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECEFE6;
+    --card:#F6F7F1;
+    --panel:#FAFBF6;
+    --ink:#0E2A33;
+    --ink2:#3C5A62;
+    --mute:#6A838A;
+    --teal:#14606B;
+    --teal-2:#2E8B92;
+    --shoal:#B8D8D6;
+    --signal:#C2412F;
+    --slate:#6A838A;
+    --slate2:#3C5A62;
+    --steel:#52666D;
+    --chart:#A97B25;
+    --chart-ink:#7A5C1E;
+    --chart-bg:#F1ECDD;
+    --line:#C8D4CD;
+    --font-display:'Hiragino Mincho ProN','Yu Mincho','YuMincho','Noto Serif JP',serif;
+    --font-body:'Hiragino Kaku Gothic ProN','Yu Gothic','YuGothic','Noto Sans JP',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --font-mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(to bottom, rgba(20,96,107,.045) 1px, transparent 1px),
+      linear-gradient(to right, rgba(20,96,107,.028) 1px, transparent 1px);
+    background-size:100% 22px, 22px 100%;
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-feature-settings:"palt" 1;
+    font-size:16px;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--shoal);color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:2px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(236,239,230,.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px;margin:0 auto;padding:10px 24px;
+    display:flex;align-items:center;gap:20px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:900;font-size:1.05rem;letter-spacing:.06em;white-space:nowrap}
+  .brand svg{display:block}
+  .nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{
+    font-family:var(--font-mono);font-size:.78rem;letter-spacing:.04em;
+    color:var(--ink2);padding:6px 12px;border-radius:2px;white-space:nowrap;
+    transition:background .2s,color .2s;
+  }
+  .nav-links a:hover{background:rgba(184,216,214,.45);color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero-bg{position:absolute;inset:0;pointer-events:none}
+  .hero-inner{
+    position:relative;
+    max-width:1080px;margin:0 auto;padding:72px 24px 56px;
+    display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--mute);margin-bottom:18px;
+  }
+  h1{
+    font-family:var(--font-display);font-weight:900;
+    font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.35;letter-spacing:.02em;
+    margin-bottom:20px;
+  }
+  h1 .accent{color:var(--teal)}
+  .lead{color:var(--ink2);max-width:34em;margin-bottom:26px}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .hero-tags span{
+    font-family:var(--font-mono);font-size:.72rem;color:var(--ink2);
+    border:1px solid var(--line);background:var(--card);
+    padding:5px 12px;border-radius:2px;
+  }
+  .hero-art{min-width:0}
+  .hero-art svg{width:100%;height:auto;display:block}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes fadein{to{opacity:1}}
+  .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s cubic-bezier(.55,.06,.35,1) forwards}
+  .fadein{opacity:0;animation:fadein 1s ease .2s forwards}
+
+  /* ---------- index ---------- */
+  .index{padding:44px 0 8px}
+  .index-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .index-card{
+    background:var(--card);border:1px solid var(--line);border-radius:2px;
+    padding:16px 18px;display:block;
+    transition:transform .18s,box-shadow .18s,border-color .18s;
+  }
+  .index-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px -10px rgba(14,42,51,.35);border-color:var(--ink)}
+  .index-card .no{font-family:var(--font-mono);font-size:.72rem;color:var(--teal);letter-spacing:.2em;display:block;margin-bottom:4px}
+  .index-card .name{font-family:var(--font-display);font-weight:700;font-size:1rem;display:block}
+  .index-card .use{font-size:.76rem;color:var(--mute);display:block;margin-top:2px}
+
+  /* ---------- knot sections ---------- */
+  .knots{padding:28px 0 8px}
+  .knot{
+    background:var(--card);border:1px solid var(--ink);border-radius:2px;
+    box-shadow:0 12px 32px -18px rgba(14,42,51,.5);
+    padding:40px 40px 32px;margin:34px 0;
+    scroll-margin-top:76px;
+  }
+  .knot-head{
+    display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;
+    padding-bottom:22px;border-bottom:1px dashed var(--line);margin-bottom:14px;
+  }
+  .knot-no{
+    font-family:var(--font-mono);font-weight:700;font-size:.8rem;color:var(--teal);
+    border:1.5px solid var(--teal);border-radius:2px;
+    padding:6px 12px;letter-spacing:.18em;margin-top:6px;flex:none;
+  }
+  .knot-title{flex:1 1 320px;min-width:0}
+  .knot-title h2{
+    font-family:var(--font-display);font-weight:900;
+    font-size:clamp(1.35rem,2.6vw,1.7rem);letter-spacing:.03em;line-height:1.4;
+  }
+  .knot-title .en{
+    font-family:var(--font-mono);font-weight:500;font-size:.8rem;color:var(--mute);
+    margin-left:.6em;letter-spacing:.08em;
+  }
+  .knot-title p{color:var(--ink2);font-size:.92rem;margin-top:6px;max-width:44em}
+  .meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:6px}
+  .meta div{flex:none}
+  .meta dt{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.18em;color:var(--mute)}
+  .meta dd{font-family:var(--font-mono);font-size:.84rem;font-weight:700;color:var(--teal)}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+    font-family:var(--font-mono);font-size:.72rem;color:var(--ink2);
+    margin:10px 0 18px;
+  }
+  .sw{display:inline-block;width:22px;height:0;border-top:4px solid var(--c,#333);border-radius:2px;vertical-align:middle;margin-right:6px}
+
+  .steps{
+    list-style:none;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;
+  }
+  .step{
+    background:var(--panel);border:1px solid var(--line);border-radius:2px;
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  .step figure{margin:0;background:var(--panel);border-bottom:1px solid var(--line)}
+  .step svg{display:block;width:100%;height:auto}
+  .step-body{padding:14px 16px 16px}
+  .step .no{
+    font-family:var(--font-mono);font-weight:700;font-size:.74rem;color:var(--teal);
+    display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border:1.5px solid var(--teal);border-radius:2px;
+    margin-bottom:8px;
+  }
+  .step p{font-size:.86rem;line-height:1.75;color:var(--ink)}
+  .step p b{color:var(--teal)}
+
+  .tip{
+    margin-top:20px;background:var(--chart-bg);
+    border-left:3px solid var(--chart);border-radius:0 2px 2px 0;
+    padding:14px 18px;font-size:.87rem;color:var(--ink2);
+  }
+  .tip .tip-label,.videos .tip-label{
+    font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--chart-ink);display:block;margin-bottom:2px;
+  }
+
+  .videos{
+    margin-top:14px;background:var(--panel);
+    border:1px dashed #B9CBD3;border-radius:2px;padding:14px 18px;
+  }
+  .videos ul{list-style:none;display:grid;gap:8px}
+  .videos a{
+    display:block;font-size:.85rem;line-height:1.6;color:var(--teal);font-weight:500;
+  }
+  .videos a::before{content:"▶";font-size:.7rem;margin-right:8px;color:var(--mute)}
+  .videos a:hover{text-decoration:underline}
+  .videos .src{
+    display:block;font-family:var(--font-mono);font-weight:500;
+    font-size:.7rem;color:var(--mute);margin-left:18px;
+  }
+  .videos .vnote{font-size:.8rem;color:var(--ink2);line-height:1.6}
+  .videos .vnote a{display:inline;color:var(--teal);font-weight:500}
+  .videos .vnote a::before{content:none;margin:0}
+
+  .knot-divider{display:flex;align-items:center;gap:16px;max-width:520px;margin:8px auto}
+  .knot-divider::before,.knot-divider::after{content:"";flex:1;border-top:2px dashed #B4C6BD}
+  .knot-divider svg{flex:none;opacity:.75}
+
+  /* ---------- tips ---------- */
+  .tips{padding:56px 0 24px}
+  .tips h3{
+    font-family:var(--font-display);font-weight:900;font-size:1.4rem;
+    margin-bottom:6px;letter-spacing:.03em;
+  }
+  .tips .tips-sub{color:var(--ink2);font-size:.9rem;margin-bottom:24px}
+  .tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .tip-card{
+    background:var(--card);border:1px solid var(--line);border-radius:2px;padding:22px;
+  }
+  .tip-card .no{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.24em;color:var(--signal);display:block;margin-bottom:8px}
+  .tip-card h4{font-family:var(--font-display);font-weight:700;font-size:1.02rem;margin-bottom:6px}
+  .tip-card p{font-size:.85rem;color:var(--ink2)}
+
+  footer{
+    border-top:1px solid var(--line);margin-top:48px;
+    padding:28px 24px 40px;text-align:center;
+    font-size:.76rem;color:var(--mute);
+  }
+
+  /* ---------- categories ---------- */
+  .cat{margin:56px 0 4px;padding-top:22px;border-top:2px solid var(--ink);scroll-margin-top:76px}
+  .cat-label{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.3em;color:var(--signal);margin-bottom:8px}
+  .cat h2{font-family:var(--font-display);font-weight:900;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:.03em;line-height:1.4}
+  .cat h2 .en{font-family:var(--font-mono);font-weight:500;font-size:.8rem;color:var(--mute);margin-left:.6em;letter-spacing:.08em}
+  .cat-desc{color:var(--ink2);font-size:.92rem;max-width:46em;margin-top:6px}
+
+  html{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  html::-webkit-scrollbar{width:8px}
+  html::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .hero-inner{grid-template-columns:1fr;padding:48px 24px 36px;gap:24px}
+    .knot{padding:28px 22px 24px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .draw{animation:none;stroke-dashoffset:0}
+    .fadein{animation:none;opacity:1}
+    .index-card,.nav-links a{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- shared arrow markers -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="arrP" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#C2412F"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#14606B"/></marker>
+    <marker id="arrS" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#6A838A"/></marker>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="ノット索引">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="4" r="2.4" stroke="#14606B" stroke-width="2"/>
+        <path d="M12 6.5 L12 15 C12 19.5 17.5 20 19 16.2" stroke="#0E2A33" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      ノット手帖
+    </a>
+    <div class="nav-links">
+      <a href="#cat-line">ライン×リーダー</a>
+      <a href="#cat-terminal">サルカン・管付き針</a>
+      <a href="#cat-hook">釣針</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="hero-bg" viewBox="0 0 1080 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="820" cy="120" r="300" fill="none" stroke="#14606B" stroke-width="1.5" opacity=".08"/>
+    <circle cx="820" cy="120" r="220" fill="none" stroke="#14606B" stroke-width="1.5" opacity=".08"/>
+    <circle cx="820" cy="120" r="150" fill="none" stroke="#C2412F" stroke-width="1.5" opacity=".07"/>
+    <circle cx="120" cy="470" r="180" fill="none" stroke="#14606B" stroke-width="1.5" opacity=".07"/>
+  </svg>
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">FIELD MANUAL — FISHING KNOTS</p>
+      <h1>糸を<span class="accent">結ぶ</span>。<br>それだけで、<br>強くなる。</h1>
+      <p class="lead">
+        ルアーを結ぶ基本から、PEとリーダーの結束、針への軸結びまで。釣りの土台になる13のノットを、
+        3つの接続タイプに分けて、手順どおりのステップ図で解説する。図はすべてオリジナル描き下ろし——
+        <strong>青緑が本線、朱色が末端(タグエンド)</strong>だ。
+      </p>
+      <div class="hero-tags">
+        <span>13 KNOTS</span><span>65 STEPS</span><span>3 TYPES</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 560 400" fill="none">
+        <circle cx="300" cy="96" r="26" stroke="#3E5157" stroke-width="11" class="fadein"/>
+        <path d="M300 122 L300 258 C300 318 382 330 404 276" stroke="#52666D" stroke-width="17" stroke-linecap="round" class="fadein"/>
+        <path d="M404 276 L382 263" stroke="#52666D" stroke-width="12" stroke-linecap="round" class="fadein"/>
+        <path d="M-10 214 C120 210 228 190 296 110" stroke="#14606B" stroke-width="12" stroke-linecap="round" pathLength="1" class="draw"/>
+        <path d="M302 124 C300 162 298 200 296 238" stroke="#14606B" stroke-width="12" stroke-linecap="round" pathLength="1" class="draw" style="animation-delay:.55s"/>
+        <path d="M266 160 L334 144" stroke="#C2412F" stroke-width="11" stroke-linecap="round" pathLength="1" class="draw" style="animation-delay:1s"/>
+        <path d="M266 188 L334 172" stroke="#C2412F" stroke-width="11" stroke-linecap="round" pathLength="1" class="draw" style="animation-delay:1.15s"/>
+        <path d="M266 216 L334 200" stroke="#C2412F" stroke-width="11" stroke-linecap="round" pathLength="1" class="draw" style="animation-delay:1.3s"/>
+        <path d="M265 244 L333 228" stroke="#C2412F" stroke-width="11" stroke-linecap="round" pathLength="1" class="draw" style="animation-delay:1.45s"/>
+        <path d="M296 238 C297 256 295 268 288 280" stroke="#C2412F" stroke-width="11" stroke-linecap="round" pathLength="1" class="draw" style="animation-delay:1.7s"/>
+        <path d="M281 272 L295 289" stroke="#0E2A33" stroke-width="3" stroke-linecap="round" class="fadein" style="animation-delay:2.4s"/>
+        <circle cx="452" cy="300" r="7" stroke="#6A838A" stroke-width="2.5" class="fadein" style="animation-delay:2.2s"/>
+        <circle cx="478" cy="330" r="4.5" stroke="#6A838A" stroke-width="2.5" class="fadein" style="animation-delay:2.4s"/>
+        <circle cx="130" cy="308" r="5.5" stroke="#6A838A" stroke-width="2.5" class="fadein" style="animation-delay:2.6s"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="index" aria-label="ノット一覧">
+    <div class="index-grid">
+      <a class="index-card" href="#cat-line"><span class="no">TYPE A</span><span class="name">ライン × リーダー</span><span class="use">FG / FG改 / オルブライト / 10秒 / ブラッド / ユカタン</span></a>
+      <a class="index-card" href="#cat-terminal"><span class="no">TYPE B</span><span class="name">リーダー × サルカン・管付き針</span><span class="use">クリンチ / パロマー / ユニ / 最強結び / 漁師結び</span></a>
+      <a class="index-card" href="#cat-hook"><span class="no">TYPE C</span><span class="name">リーダー × 釣針</span><span class="use">外掛け結び / 内掛け結び</span></a>
+    </div>
+  </section>
+
+  <div class="knots">
+
+  <section class="cat" id="cat-line">
+      <p class="cat-label">TYPE A — CONNECTION</p>
+      <h2>ライン × リーダー<span class="en">LINE × LEADER</span></h2>
+      <p class="cat-desc">メインラインとリーダーを繋ぐ結束ノット。PEの強度を活かせるかは、この一結びでほぼ決まる。強度・結び目の太さ・結ぶスピードのバランスで選ぶ。</p>
+    </section>
+
+
+  <!-- ================= FG ================= -->
+    <section class="knot" id="fg">
+      <header class="knot-head">
+        <span class="knot-no">01</span>
+        <div class="knot-title">
+          <h2>FGノット<span class="en">FG Knot</span></h2>
+          <p>PEラインとリーダー(フロロ)を結ぶ、いまの釣りの標準ノット。結び目が細くガイド抜けが良く、強度も最強クラス。慣れれば現場で2〜3分で結える。</p>
+          <dl class="meta">
+            <div><dt>強度(目安)</dt><dd>ほぼ素材同等</dd></div>
+            <div><dt>用途</dt><dd>PE × リーダーの結束</dd></div>
+            <div><dt>適合ライン</dt><dd>PE × フロロ / ナイロン</dd></div>
+          </dl>
+        </div>
+      </header>
+      <p class="legend">
+        <span><span class="sw" style="--c:#14606B"></span>メインライン(PE)</span>
+        <span><span class="sw" style="--c:#6A838A"></span>リーダー(フロロ)</span>
+      </p>
+      <ol class="steps">
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="リーダーをPEに直角に交差させる図">
+            <path d="M16 78 L196 74" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M112 22 L116 140" stroke="#6A838A" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="114" cy="76" r="7" fill="#C2412F" opacity=".85"/>
+            <text x="24" y="64" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#14606B">PE(メイン)</text>
+            <text x="126" y="134" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">リーダー</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">1</span><p>リーダーをメインライン(PE)に<b>直角に交差</b>させる。交差点を指でしっかり押さえる。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="リーダーをPEに1回巻き付ける図">
+            <path d="M16 78 L196 74" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M118 142 L115 96 C115 62 85 60 85 82 C85 100 107 102 114 88" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M96 68 L104 88" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">2</span><p>リーダーの先をPEの上から回り込ませて<b>1巻き</b>。輪がPEを一周するイメージで。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="交互に15〜20回巻き続ける図">
+            <path d="M16 78 L196 74" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M56 60 L66 96" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M68 60 L78 96" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M80 60 L90 96" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M92 60 L102 96" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M104 60 L114 96" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M116 60 L126 96" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M128 60 L138 96" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M138 96 C138 112 136 126 134 138" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <text x="24" y="126" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">裏→表→裏→表…</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">3</span><p>裏→表→裏→表と交互に、<b>15〜20回巻き続ける</b>。2〜3回ごとに指で押さえて緩みを防ぐ。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="ハーフヒッチを2回ずつ結ぶ図">
+            <path d="M16 74 L196 70" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M40 56 L50 92" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M52 56 L62 92" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M64 56 L74 92" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M76 56 L86 92" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M86 92 C86 108 68 108 68 98 C68 90 82 90 86 96" stroke="#6A838A" stroke-width="6" stroke-linecap="round"/>
+            <path d="M108 92 C108 108 90 108 90 98 C90 90 104 90 108 96" stroke="#6A838A" stroke-width="6" stroke-linecap="round"/>
+            <path d="M150 124 L136 116" stroke="#6A838A" stroke-width="3" stroke-linecap="round" marker-end="url(#arrS)"/>
+            <text x="104" y="122" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">PEだけを捕まえる</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">4</span><p>リーダーの先端で<b>PEだけを捕まえてハーフヒッチ2回</b>。少し離してもう2回、緩み止めに。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="両側を引いて締め完成する図">
+            <path d="M16 78 L196 74" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M62 62 L72 94" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M74 62 L84 94" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M86 62 L96 94" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M100 94 C100 108 86 108 86 99 C86 92 98 92 100 97" stroke="#6A838A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M116 94 C116 108 102 108 102 99 C102 92 114 92 116 97" stroke="#6A838A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M36 60 L20 60" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+            <path d="M152 126 L140 118" stroke="#6A838A" stroke-width="3" stroke-linecap="round" marker-end="url(#arrS)"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">5</span><p>リーダーとPEを<b>それぞれ引っ張って締め</b>、余ったリーダーをカット。結び目は細く、ガイド抜けが良い。</p></div>
+        </li>
+      </ol>
+      <aside class="tip"><span class="tip-label">コツ</span>巻くたびにリーダーを軽く引いて「カチッ」と揃えると、巻きがきれいに積み上がる。最初の2〜3回は太めの紐2本で練習するのが上達の近道。</aside>
+    <aside class="videos">
+      <span class="tip-label">MOVIE — 動画で学ぶ(外部リンク)</span>
+      <ul>
+          <li><a href="https://www.youtube.com/watch?v=e5_2eWgPFkk" target="_blank" rel="noopener noreferrer">FGノット【VARIVASノット大図鑑】<span class="src">出典: VARIVAS TV(株式会社バリバス公式)</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=iDDYSEheg6M" target="_blank" rel="noopener noreferrer">[最速1分]すっぽ抜けず超簡単なFGノットの結び方<span class="src">出典: DreamChaserLures</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=nJkXuh6FyLI" target="_blank" rel="noopener noreferrer">PEラインとリーダーの結び方 FGノット編【最強ノットマニュアル】<span class="src">出典: DUEL MOVIE(デュエル公式)</span></a></li>
+      </ul>
+    </aside>
+
+    </section>
+
+    <div class="knot-divider" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="4" r="2.4" stroke="#6A838A" stroke-width="2"/>
+        <path d="M12 6.5 L12 15 C12 19.5 17.5 20 19 16.2" stroke="#6A838A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+
+    <section class="knot" id="fgkai">
+      <header class="knot-head">
+        <span class="knot-no">02</span>
+        <div class="knot-title">
+          <h2>FGノット改<span class="en">Improved FG Knot</span></h2>
+          <p>FGノットの仕上げを時短化した改良版。ハーフヒッチの連続を1回の締め込みにまとめ、ロックはハーフヒッチ1回だけで済む。慣れれば数十秒で結える。</p>
+          <dl class="meta">
+            <div><dt>強度(目安)</dt><dd>ほぼ素材同等</dd></div>
+            <div><dt>用途</dt><dd>PE × リーダー(時短)</dd></div>
+            <div><dt>適合ライン</dt><dd>PE × フロロ / ナイロン</dd></div>
+          </dl>
+        </div>
+      </header>
+      <p class="legend">
+        <span><span class="sw" style="--c:#14606B"></span>メインライン(PE)</span>
+        <span><span class="sw" style="--c:#6A838A"></span>リーダー(フロロ)</span>
+      </p>
+      <ol class="steps">
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="FGと同じように15〜20回巻く図">
+            <path d="M16 78 L196 74" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M56 60 L66 96" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M68 60 L78 96" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M80 60 L90 96" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M92 60 L102 96" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M104 60 L114 96" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M116 60 L126 96" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M128 60 L138 96" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M138 96 C138 112 136 126 134 138" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <text x="24" y="126" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">裏→表→裏→表…</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">1</span><p>FGノットと同じく、リーダーをPEに<b>直角に交差させて15〜20回巻く</b>。2〜3回ごとに指で押さえる。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="リーダーの末端を巻きの根元の輪に通す図">
+            <path d="M16 78 L196 74" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M64 62 L74 94" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M76 62 L86 94" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M88 62 L98 94" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M100 62 L110 94" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M112 62 L122 94" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M122 94 C122 116 110 130 90 130 C72 130 60 116 58 100" stroke="#6A838A" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="58" cy="88" r="10" stroke="#14606B" stroke-width="3.5"/>
+            <path d="M58 78 C58 70 62 62 68 56" stroke="#6A838A" stroke-width="7" stroke-linecap="round"/>
+            <path d="M80 42 L68 52" stroke="#6A838A" stroke-width="3" stroke-linecap="round" marker-end="url(#arrS)"/>
+            <text x="130" y="124" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">根元の輪へ</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">2</span><p>リーダーの末端を、<b>巻きの根元にできた輪</b>(PEと巻きのすきま)に通して引き戻す。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="輪を締め込む図">
+            <path d="M16 78 L196 74" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M66 64 L76 92" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M78 64 L88 92" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M90 64 L100 92" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M102 64 L112 92" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M114 64 L124 92" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M58 70 C50 76 52 88 62 90" stroke="#6A838A" stroke-width="7" stroke-linecap="round"/>
+            <path d="M92 92 C92 108 90 122 88 136" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M36 58 L20 58" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+            <path d="M116 132 L102 124" stroke="#6A838A" stroke-width="3" stroke-linecap="round" marker-end="url(#arrS)"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">3</span><p><b>湿らせてから</b>、PEを引いて巻きを締め込む。輪が潰れて巻きと一体化する。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="ハーフヒッチでロックする図">
+            <path d="M16 78 L196 74" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M64 62 L74 94" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M76 62 L86 94" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M88 62 L98 94" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M100 62 L110 94" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M110 94 C112 106 110 116 106 124" stroke="#6A838A" stroke-width="7" stroke-linecap="round"/>
+            <path d="M106 124 C106 138 88 138 88 128 C88 120 102 120 106 126" stroke="#6A838A" stroke-width="6" stroke-linecap="round"/>
+            <path d="M138 134 L124 126" stroke="#6A838A" stroke-width="3" stroke-linecap="round" marker-end="url(#arrS)"/>
+            <text x="122" y="114" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">PEだけを捕まえる</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">4</span><p>リーダーの先端で<b>PEだけを捕まえてハーフヒッチを1回</b>。これだけでロックできるのがFG改の利点。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="完成図">
+            <path d="M16 78 L196 74" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M70 64 L80 92" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M82 64 L92 92" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M94 64 L104 92" stroke="#6A838A" stroke-width="8" stroke-linecap="round"/>
+            <path d="M104 92 C104 106 88 106 88 97 C88 90 100 90 104 95" stroke="#6A838A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M36 60 L20 60" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+            <path d="M136 128 L124 120" stroke="#6A838A" stroke-width="3" stroke-linecap="round" marker-end="url(#arrS)"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">5</span><p>リーダーとPEを<b>それぞれ引いて締め</b>、余分なリーダーをカット。細くて強い結び目の完成。</p></div>
+        </li>
+      </ol>
+      <aside class="tip"><span class="tip-label">コツ</span>手順2で通す輪は、巻き始めの根元(交差点のすぐ横)にある。通す位置が遠いと締め込んだときに巻きがほどける。</aside>
+    <aside class="videos">
+      <span class="tip-label">MOVIE — 動画で学ぶ(外部リンク)</span>
+      <ul>
+          <li><a href="https://www.youtube.com/watch?v=sCt8XxzuKak" target="_blank" rel="noopener noreferrer">堀田光哉氏直伝!釣人必見!「超簡単 約20秒でできるFGノット」<span class="src">出典: DUEL MOVIE(デュエル公式)</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=4QdyAptJ8FU" target="_blank" rel="noopener noreferrer">新FGノット2020の結び方① 編み込み8セット<span class="src">出典: ジギング魂(伝説会長)</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=HeyfvERA0yw" target="_blank" rel="noopener noreferrer">新FGノット2020の結び方② 交互ぐるぐる巻き6セット<span class="src">出典: ジギング魂(伝説会長)</span></a></li>
+      </ul>
+    </aside>
+
+    </section>
+    <div class="knot-divider" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="4" r="2.4" stroke="#6A838A" stroke-width="2"/>
+        <path d="M12 6.5 L12 15 C12 19.5 17.5 20 19 16.2" stroke="#6A838A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+
+
+  <!-- ================= ALBRIGHT ================= -->
+    <section class="knot" id="albright">
+      <header class="knot-head">
+        <span class="knot-no">03</span>
+        <div class="knot-title">
+          <h2>オルブライトノット<span class="en">Albright Knot</span></h2>
+          <p>異なる太さのラインを繋ぐ古典的な結束ノット。細いラインが太いラインの二重の輪に巻き付く構造で、太さの差が大きい組み合わせにも対応する。</p>
+          <dl class="meta">
+            <div><dt>強度(目安)</dt><dd>約70〜80%</dd></div>
+            <div><dt>用途</dt><dd>PE × リーダー(万能)</dd></div>
+            <div><dt>適合ライン</dt><dd>PE / ナイロン × フロロ</dd></div>
+          </dl>
+        </div>
+      </header>
+      <p class="legend">
+        <span><span class="sw" style="--c:#14606B"></span>メインライン(PE)</span>
+        <span><span class="sw" style="--c:#6A838A"></span>リーダー(二重の輪)</span>
+      </p>
+      <ol class="steps">
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="リーダーの末端をU字に折り返す図">
+            <path d="M204 52 L96 52 C66 52 66 100 96 100 L158 100" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <text x="146" y="124" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">折り返し末端</text>
+            <text x="24" y="88" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">二重の輪</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">1</span><p>リーダーの末端を<b>U字に折り返して</b>二重の輪を作る。輪の長さは10cmほど。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="PEを輪の中に通す図">
+            <path d="M204 52 L96 52 C66 52 66 100 96 100 L158 100" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M204 70 C150 70 110 72 100 74 C80 78 82 90 100 92 L204 90" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <text x="24" y="134" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#14606B">PEを輪の中へ</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">2</span><p>PEの末端を、<b>輪の中に通して</b>引き出す。PEがリーダーの2本に沿って並ぶ。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="リーダー2本に10〜15回巻き付ける図">
+            <path d="M204 52 L96 52 C66 52 66 100 96 100 L158 100" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M112 106 L120 46" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M123 106 L131 46" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M134 106 L142 46" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M145 106 L153 46" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M156 106 L164 46" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M167 106 L175 46" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M178 106 L186 46" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M186 52 C188 72 188 92 184 118" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <text x="24" y="36" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#14606B">10〜15回</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">3</span><p>PEの末端を、リーダーの<b>2本に沿って10〜15回</b>きつく巻き付ける(輪の根元から先端へ)。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="PEの末端を輪に戻し入れる図">
+            <path d="M204 52 L96 52 C66 52 66 100 96 100 L158 100" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M116 104 L124 48" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M128 104 L136 48" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M140 104 L148 48" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M152 104 L160 48" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M164 104 L172 48" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M168 104 C176 106 186 96 192 84 C196 76 196 70 192 64" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <text x="24" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">輪に戻し入れる</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">4</span><p>巻き終えたPEの末端を、<b>最初に通した輪の中に戻し入れる</b>。ここが滑り止めになる。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="締め込み完成図">
+            <path d="M16 78 L52 78" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M56 96 L64 60" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M66 96 L74 60" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M76 96 L84 60" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M86 96 L94 60" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M96 96 L104 60" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M104 78 L204 74" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M106 54 L112 62" stroke="#0E2A33" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M40 102 L26 98" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+            <path d="M172 88 L188 84" stroke="#6A838A" stroke-width="3" stroke-linecap="round" marker-end="url(#arrS)"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">5</span><p><b>湿らせてから</b>PEとリーダーをそれぞれ引き締め、PEの末端をカットして完成。</p></div>
+        </li>
+      </ol>
+      <aside class="tip"><span class="tip-label">コツ</span>巻きはリーダーの2本を必ず一緒に巻き込む。片方だけだと締め込んだときに輪が抜けて、そのまま解ける。</aside>
+    <aside class="videos">
+      <span class="tip-label">MOVIE — 動画で学ぶ(外部リンク)</span>
+      <ul>
+          <li><a href="https://www.youtube.com/watch?v=yqDH89lQB68" target="_blank" rel="noopener noreferrer">オルブライトノット【VARIVASノット大図鑑】<span class="src">出典: VARIVAS TV(株式会社バリバス公式)</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=PvZvSb3IDF8" target="_blank" rel="noopener noreferrer">オルブライトノットの結び方<span class="src">出典: SUNLINE(サンライン公式)</span></a></li>
+      </ul>
+    </aside>
+
+    </section>
+    <div class="knot-divider" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="4" r="2.4" stroke="#6A838A" stroke-width="2"/>
+        <path d="M12 6.5 L12 15 C12 19.5 17.5 20 19 16.2" stroke="#6A838A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+
+
+  <!-- ================= TENBYO ================= -->
+    <section class="knot" id="tenbyo">
+      <header class="knot-head">
+        <span class="knot-no">04</span>
+        <div class="knot-title">
+          <h2>10秒ノット<span class="en">10-Second Knot</span></h2>
+          <p>その名のとおり10秒ほどで結える速結結束。「通して・巻いて・戻す」のオルブライト型を、巻き数を抑えてスピード優先にしたもの。予備のリーダー結束に重宝する。</p>
+          <dl class="meta">
+            <div><dt>強度(目安)</dt><dd>約70〜80%</dd></div>
+            <div><dt>用途</dt><dd>PE × リーダー(最速)</dd></div>
+            <div><dt>適合ライン</dt><dd>PE × ナイロン / フロロ</dd></div>
+          </dl>
+        </div>
+      </header>
+      <p class="legend">
+        <span><span class="sw" style="--c:#14606B"></span>メインライン(PE)</span>
+        <span><span class="sw" style="--c:#6A838A"></span>リーダー(二重の輪)</span>
+      </p>
+      <ol class="steps">
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="リーダーの先を二つ折りにして小さな輪を作る図">
+            <path d="M204 72 L120 72 C96 72 96 98 120 98 L156 98" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <text x="26" y="122" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">小さな輪</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">1</span><p>リーダーの先を<b>二つ折りにして小さな輪</b>を作る。指でつまめる大きさでよい。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="PEを輪に通す図">
+            <path d="M204 72 L120 72 C96 72 96 98 120 98 L156 98" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M202 80 C150 80 118 80 108 82 C92 86 96 94 112 94 L202 92" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <text x="26" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#14606B">PEを通す</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">2</span><p>PEの末端を<b>輪の中に通して</b>引き出す。リーダーの2本に沿って並べる。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="リーダー2本に5〜6回巻く図">
+            <path d="M204 72 L120 72 C96 72 96 98 120 98 L156 98" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M124 44 L116 106" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M136 44 L128 106" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M148 44 L140 106" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M160 44 L152 106" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M152 106 C154 118 154 130 152 142" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <text x="26" y="36" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#14606B">5〜6回</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">3</span><p>PEの末端を、リーダーの<b>2本に5〜6回巻き付ける</b>。きつく、隙間なく。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="PEの末端を輪に戻す図">
+            <path d="M204 72 L120 72 C96 72 96 98 120 98 L156 98" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M124 44 L116 106" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M136 44 L128 106" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M148 44 L140 106" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M160 44 L152 106" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M152 106 C160 110 172 100 180 88 C186 78 184 70 178 64" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <text x="26" y="140" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">輪に戻す</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">4</span><p>巻き終えたPEの末端を、<b>輪の中に戻し入れる</b>。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="締め込み完成図">
+            <path d="M16 82 L56 82" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M66 60 L58 96" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M78 60 L70 96" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M90 60 L82 96" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M102 60 L94 96" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M102 80 L204 76" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M108 56 L114 64" stroke="#0E2A33" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M40 106 L26 102" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+            <path d="M176 92 L190 88" stroke="#6A838A" stroke-width="3" stroke-linecap="round" marker-end="url(#arrS)"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">5</span><p><b>湿らせて</b>PEとリーダーを引いて締め、末端をカット。かかった時間、10秒。</p></div>
+        </li>
+      </ol>
+      <aside class="tip"><span class="tip-label">コツ</span>強度を上げたいときは巻き数を8〜10回に増やす。大物狙いの本番結束にはFGノット改やFGノットを使うのが安全。</aside>
+    <aside class="videos">
+      <span class="tip-label">MOVIE — 動画で学ぶ(外部リンク)</span>
+      <ul>
+          <li><a href="https://www.youtube.com/watch?v=A183hYMqSYM" target="_blank" rel="noopener noreferrer">10秒ノットの結び方<span class="src">出典: SUNLINE(サンライン公式)</span></a></li>
+          <li><a href="https://www.youtube.com/shorts/jy9-TRo-ACE" target="_blank" rel="noopener noreferrer">スッポ抜け無し【10秒ノット】釣糸の結び方 #Shorts<span class="src">出典: YouTube Shorts(タイトル参照)</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=fHewYdAQ99w" target="_blank" rel="noopener noreferrer">10秒ノット強化型 スッポ抜けを激減<span class="src">出典: YouTube(タイトル参照)</span></a></li>
+      </ul>
+    </aside>
+
+    </section>
+    <div class="knot-divider" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="4" r="2.4" stroke="#6A838A" stroke-width="2"/>
+        <path d="M12 6.5 L12 15 C12 19.5 17.5 20 19 16.2" stroke="#6A838A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+
+
+  <!-- ================= BLOOD ================= -->
+    <section class="knot" id="blood">
+      <header class="knot-head">
+        <span class="knot-no">05</span>
+        <div class="knot-title">
+          <h2>ブラッドノット<span class="en">Blood Knot</span></h2>
+          <p>太さの近い2本のラインを結ぶ伝統的な結束ノット(通称・血止め結び)。エダス作りや仕掛けの組み替えに。太さの差は1〜2割以内が目安。</p>
+          <dl class="meta">
+            <div><dt>強度(目安)</dt><dd>約80%</dd></div>
+            <div><dt>用途</dt><dd>同径ライン同士の結束</dd></div>
+            <div><dt>適合ライン</dt><dd>ナイロン / フロロ</dd></div>
+          </dl>
+        </div>
+      </header>
+      <p class="legend">
+        <span><span class="sw" style="--c:#14606B"></span>ラインA</span>
+        <span><span class="sw" style="--c:#C2412F"></span>Aの末端</span>
+        <span><span class="sw" style="--c:#6A838A"></span>ラインB</span>
+        <span><span class="sw" style="--c:#3C5A62"></span>Bの末端</span>
+      </p>
+      <ol class="steps">
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="2本のラインを重ねる図">
+            <path d="M14 100 C60 96 110 92 152 88" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M206 64 C164 68 118 74 76 80" stroke="#6A838A" stroke-width="7" stroke-linecap="round"/>
+            <text x="22" y="124" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#14606B">A</text>
+            <text x="182" y="56" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">B</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">1</span><p>2本のラインを<b>15〜20cm重ねる</b>。太さはできるだけ近いもの同士で。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="Aの末端をBに5回巻き付ける図">
+            <path d="M14 98 C50 94 84 90 112 87" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M206 62 C176 65 146 68 112 72" stroke="#6A838A" stroke-width="7" stroke-linecap="round"/>
+            <path d="M118 94 L122 66" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M128 94 L132 66" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M138 94 L142 66" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M148 94 L152 66" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M158 94 L162 66" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M162 66 C166 72 160 80 140 83 C128 85 118 86 114 87" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <text x="170" y="108" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#9A3222">×5</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">2</span><p>ラインAの末端を、ラインBの本線に<b>5回巻き付け</b>、2本のラインの間(中央のすきま)に先を通す。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="Bの末端も逆方向に5回巻く図">
+            <path d="M14 98 C50 94 84 90 112 87" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M206 62 C176 65 146 68 116 71" stroke="#6A838A" stroke-width="7" stroke-linecap="round"/>
+            <path d="M118 94 L122 66" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M138 94 L142 66" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M158 94 L162 66" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M104 76 L100 104" stroke="#3C5A62" stroke-width="6" stroke-linecap="round"/>
+            <path d="M88 78 L84 106" stroke="#3C5A62" stroke-width="6" stroke-linecap="round"/>
+            <path d="M72 80 L68 108" stroke="#3C5A62" stroke-width="6" stroke-linecap="round"/>
+            <path d="M56 82 L52 110" stroke="#3C5A62" stroke-width="6" stroke-linecap="round"/>
+            <path d="M52 110 C48 104 56 96 74 93 C90 91 104 89 112 87" stroke="#3C5A62" stroke-width="6" stroke-linecap="round"/>
+            <text x="42" y="130" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#3C5A62">×5</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">3</span><p>ラインBの末端も<b>逆方向に5回巻き付け</b>、同じ中央のすきまへ、Aとは反対側から通す。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="両側を引いて中央へ締める図">
+            <path d="M14 104 C40 100 66 96 92 92" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M206 58 C182 62 158 66 132 70" stroke="#6A838A" stroke-width="7" stroke-linecap="round"/>
+            <path d="M96 94 L102 74" stroke="#3C5A62" stroke-width="6" stroke-linecap="round"/>
+            <path d="M106 92 L112 72" stroke="#3C5A62" stroke-width="6" stroke-linecap="round"/>
+            <path d="M116 90 L122 72" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M126 88 L132 70" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M36 118 L22 110" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+            <path d="M186 46 L172 52" stroke="#6A838A" stroke-width="3" stroke-linecap="round" marker-end="url(#arrS)"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">4</span><p>結び目を湿らせ、両側の本線を引いて<b>中央へ押し潰すように締める</b>。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="完成図">
+            <path d="M14 104 C50 100 80 96 100 93" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M206 58 C176 62 146 66 124 69" stroke="#6A838A" stroke-width="7" stroke-linecap="round"/>
+            <path d="M102 94 L106 80" stroke="#3C5A62" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M112 92 L116 78" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M108 74 L112 84" stroke="#0E2A33" stroke-width="2.5" stroke-linecap="round"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">5</span><p>末端を<b>3mmほど残してカット</b>し、完成。結び目はコンパクトに収まる。</p></div>
+        </li>
+      </ol>
+      <aside class="tip"><span class="tip-label">コツ</span>巻き数は必ず両側同じに。締めるときは中央から押し潰すように寄せると、結び目がしまって強度が出る。</aside>
+    <aside class="videos">
+      <span class="tip-label">MOVIE — 動画で学ぶ(外部リンク)</span>
+      <ul>
+          <li><a href="https://www.youtube.com/watch?v=UXDenZwpjd8" target="_blank" rel="noopener noreferrer">ブラッドノット【VARIVASノット大図鑑】<span class="src">出典: VARIVAS TV(株式会社バリバス公式)</span></a></li>
+      </ul>
+    </aside>
+
+    </section>
+    <div class="knot-divider" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="4" r="2.4" stroke="#6A838A" stroke-width="2"/>
+        <path d="M12 6.5 L12 15 C12 19.5 17.5 20 19 16.2" stroke="#6A838A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+
+
+    <section class="knot" id="yucatan">
+      <header class="knot-head">
+        <span class="knot-no">06</span>
+        <div class="knot-title">
+          <h2>ユカタンノット<span class="en">Yucatan Knot</span></h2>
+          <p>オルブライトの巻き順を改良した結束ノット。PEの戻し入れ方向を変えることで滑り出しにくくなり、強度が上がる。PEとリーダーの結束でオルブライトの代わりに選ばれる。</p>
+          <dl class="meta">
+            <div><dt>強度(目安)</dt><dd>約80〜90%</dd></div>
+            <div><dt>用途</dt><dd>PE × リーダーの結束</dd></div>
+            <div><dt>適合ライン</dt><dd>PE × フロロ / ナイロン</dd></div>
+          </dl>
+        </div>
+      </header>
+      <p class="legend">
+        <span><span class="sw" style="--c:#14606B"></span>メインライン(PE)</span>
+        <span><span class="sw" style="--c:#6A838A"></span>リーダー(二重の輪)</span>
+      </p>
+      <ol class="steps">
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="リーダーを二つ折りにする図">
+            <path d="M204 54 L98 54 C70 54 70 102 98 102 L160 102" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <text x="26" y="130" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">二つ折りにする</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">1</span><p>リーダーの末端を<b>二つ折りにして</b>輪を作る。オルブライトと同じ形だ。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="PEを輪に通して引き出す図">
+            <path d="M204 54 L98 54 C70 54 70 102 98 102 L160 102" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M204 72 C150 72 112 74 102 76 C84 80 86 92 104 94 L176 96" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <text x="26" y="132" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#14606B">通して引き出す</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">2</span><p>PEの末端を<b>輪の中に通して</b>引き出す。ここまではオルブライトと同じ。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="リーダー2本に8〜10回巻く図">
+            <path d="M204 54 L98 54 C70 54 70 102 98 102 L160 102" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M112 44 L104 106" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M126 44 L118 106" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M140 44 L132 106" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M154 44 L146 106" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M168 44 L160 106" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M182 44 L174 106" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M174 106 C176 118 176 130 174 142" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <text x="26" y="36" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#14606B">8〜10回</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">3</span><p>PEの末端を、リーダーの<b>2本に8〜10回巻き付ける</b>。巻く方向は輪の根元に向かって。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="PEの末端を輪に戻す図">
+            <path d="M204 54 L98 54 C70 54 70 102 98 102 L160 102" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M108 100 L100 52" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M120 100 L112 52" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M132 100 L124 52" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M144 100 L136 52" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M156 100 L148 52" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M156 102 C168 106 184 96 192 82 C196 72 194 66 188 60" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <text x="26" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">輪に戻す</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">4</span><p>巻き終えたPEの末端を<b>輪の中に戻し入れる</b>。この一本道の戻し入れが滑りにくさの秘訣。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="締め込み完成図">
+            <path d="M16 80 L54 80" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M60 96 L52 60" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M72 96 L64 60" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M84 96 L76 60" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M96 96 L88 60" stroke="#14606B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M96 78 L204 74" stroke="#6A838A" stroke-width="9" stroke-linecap="round"/>
+            <path d="M104 54 L110 62" stroke="#0E2A33" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M40 102 L26 98" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+            <path d="M172 90 L188 86" stroke="#6A838A" stroke-width="3" stroke-linecap="round" marker-end="url(#arrS)"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">5</span><p><b>湿らせて</b>両側を引いて締め、PEの末端をカットして完成。</p></div>
+        </li>
+      </ol>
+      <aside class="tip"><span class="tip-label">コツ</span>PEが細いほど巻き数は多めに(10回以上)。締め込むときは必ず湿らせて、巻きが動かないよう指で押さえながら引く。</aside>
+    <aside class="videos">
+      <span class="tip-label">MOVIE — 動画で学ぶ(外部リンク)</span>
+      <ul>
+          <li class="vnote">収録動画のURLを直接確認できなかったため、検索リンクを載せています → <a href="https://www.youtube.com/results?search_query=%E3%83%A6%E3%82%AB%E3%82%BF%E3%83%B3%E3%83%8E%E3%83%83%E3%83%88+%E7%B5%90%E3%81%B3%E6%96%B9" target="_blank" rel="noopener noreferrer">YouTubeで「ユカタンノット 結び方」を検索</a></li>
+          <li class="vnote"><a href="https://jigging-soul.com/19549" target="_blank" rel="noopener noreferrer">解説記事: ジギング魂「リーダーがPE…ユカタンノットの強度は!?」</a></li>
+      </ul>
+    </aside>
+
+    </section>
+    <div class="knot-divider" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="4" r="2.4" stroke="#6A838A" stroke-width="2"/>
+        <path d="M12 6.5 L12 15 C12 19.5 17.5 20 19 16.2" stroke="#6A838A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+
+
+  <section class="cat" id="cat-terminal">
+      <p class="cat-label">TYPE B — TERMINAL TACKLE</p>
+      <h2>リーダー・ハリス × サルカン・管付き針<span class="en">TO SWIVEL &amp; RINGED HOOK</span></h2>
+      <p class="cat-desc">サルカンやスナップ、管付き針のアイに結ぶノット。ルアー交換や仕掛け替えで頻繁に結ぶ場所だから、強度と手速の両方を押さえたい。</p>
+    </section>
+
+
+  <!-- ================= CLINCH ================= -->
+    <section class="knot" id="clinch">
+      <header class="knot-head">
+        <span class="knot-no">07</span>
+        <div class="knot-title">
+          <h2>クリンチノット<span class="en">Clinch Knot</span></h2>
+          <p>針やルアーをラインに結ぶ、最初に覚えるべき基本ノット。強度は巻き数と締め方で決まる。手順4のひと工夫で「改良クリンチノット」になる。</p>
+          <dl class="meta">
+            <div><dt>強度(目安)</dt><dd>約75〜85%</dd></div>
+            <div><dt>用途</dt><dd>ルアー・フック結び</dd></div>
+            <div><dt>適合ライン</dt><dd>ナイロン / フロロ</dd></div>
+          </dl>
+        </div>
+      </header>
+      <p class="legend">
+        <span><span class="sw" style="--c:#14606B"></span>本線</span>
+        <span><span class="sw" style="--c:#C2412F"></span>末端(タグエンド)</span>
+        <span><span class="sw" style="--c:#52666D"></span>フック・アイ</span>
+      </p>
+      <ol class="steps">
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="フックのアイにラインを通す図">
+            <path d="M16 50 C46 48 60 52 78 52 C100 52 122 50 152 46" stroke="#14606B" stroke-width="8" stroke-linecap="round"/>
+            <path d="M100 52 C120 50 138 48 156 46" stroke="#C2412F" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="78" cy="52" r="9" stroke="#3E5157" stroke-width="4"/>
+            <path d="M78 61 L78 106" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M78 106 C78 130 112 134 120 112" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M120 112 L112 107" stroke="#52666D" stroke-width="5" stroke-linecap="round"/>
+            <text x="20" y="34" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">本線</text>
+            <text x="128" y="72" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#9A3222">末端</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">1</span><p>フックの<b>アイ(環)にラインを通す</b>。本線はアイの手前、末端はアイの向こう側へ出す。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="末端を本線に5〜7回巻き付ける図">
+            <circle cx="64" cy="26" r="8" stroke="#3E5157" stroke-width="4"/>
+            <path d="M64 34 L64 100" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M64 100 C64 124 98 128 106 106" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M106 106 L98 101" stroke="#52666D" stroke-width="5" stroke-linecap="round"/>
+            <path d="M64 35 C58 66 56 92 54 128" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M72 38 C68 68 66 94 64 128" stroke="#C2412F" stroke-width="7" stroke-linecap="round"/>
+            <path d="M48 62 L88 48" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M48 75 L88 61" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M48 88 L88 74" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M48 101 L88 87" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M48 114 L88 100" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">2</span><p>末端を本線に沿って<b>5〜7回巻き付ける</b>。巻きが重ならず、きれいに積み上がるように。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="末端をアイの下の輪に通す図">
+            <g opacity=".3">
+              <circle cx="64" cy="26" r="8" stroke="#3E5157" stroke-width="4"/>
+              <path d="M64 34 L64 100" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+              <path d="M64 100 C64 124 98 128 106 106" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <path d="M64 35 C58 64 56 92 54 126" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M52 80 L92 66" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M52 93 L92 79" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M52 106 L92 92" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M66 108 C70 92 72 76 66 58" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="78" cy="50" r="9" stroke="#14606B" stroke-width="3.5"/>
+            <path d="M78 50 C96 46 116 52 138 62" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">3</span><p>末端を、<b>アイのすぐ下にできている輪</b>(本線とアイの間のすきま)に通す。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="大きな輪に戻し入れて改良クリンチにする図">
+            <g opacity=".3">
+              <circle cx="60" cy="26" r="8" stroke="#3E5157" stroke-width="4"/>
+              <path d="M60 34 L60 96" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+              <path d="M60 96 C60 120 92 124 100 104" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <path d="M60 35 C54 62 52 90 50 126" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M48 82 L88 68" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M48 95 L88 81" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M48 108 L88 94" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M62 110 C66 94 68 76 62 56" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="74" cy="48" r="9" stroke="#14606B" stroke-width="3.5"/>
+            <path d="M74 48 C90 44 102 48 108 56" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="108" cy="68" r="14" stroke="#14606B" stroke-width="3.5"/>
+            <path d="M108 68 C110 80 108 90 102 98" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <text x="128" y="46" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#9A3222">＋α</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">4</span><p><b>＋α 改良クリンチ</b>:さらに末端を、巻きとアイの間にできる<b>大きな輪に戻し入れる</b>。省略すれば通常のクリンチノット。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="湿らせて締め込みカットする図">
+            <circle cx="78" cy="46" r="9" stroke="#3E5157" stroke-width="4"/>
+            <path d="M78 55 C74 72 72 90 70 118" stroke="#14606B" stroke-width="8" stroke-linecap="round"/>
+            <path d="M64 68 L90 61" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M64 82 L90 75" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M64 96 L90 89" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M70 118 L74 132" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M68 126 L80 124" stroke="#0E2A33" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M40 134 L56 122" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+            <path d="M112 132 L88 128" stroke="#C2412F" stroke-width="3" stroke-linecap="round" marker-end="url(#arrP)"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">5</span><p>結び目を<b>湿らせてから</b>、本線と末端を同時にゆっくり引き締める。末端は<b>3mmほど残してカット</b>。</p></div>
+        </li>
+      </ol>
+      <aside class="tip"><span class="tip-label">コツ</span>引くときは本線と末端を「同時に・ゆっくり」。片方だけ強く引くと巻きが崩れて強度を失う。</aside>
+    <aside class="videos">
+      <span class="tip-label">MOVIE — 動画で学ぶ(外部リンク)</span>
+      <ul>
+          <li><a href="https://www.youtube.com/watch?v=BVuyZEQJKjI" target="_blank" rel="noopener noreferrer">クリンチノット【VARIVASノット大図鑑】<span class="src">出典: VARIVAS TV(株式会社バリバス公式)</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=EvKSFOk4BDo" target="_blank" rel="noopener noreferrer">ダブルクリンチノット【VARIVASノット大図鑑】<span class="src">出典: VARIVAS TV(株式会社バリバス公式)</span></a></li>
+      </ul>
+    </aside>
+
+    </section>
+
+    <div class="knot-divider" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="4" r="2.4" stroke="#6A838A" stroke-width="2"/>
+        <path d="M12 6.5 L12 15 C12 19.5 17.5 20 19 16.2" stroke="#6A838A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+
+    <section class="knot" id="palomar">
+      <header class="knot-head">
+        <span class="knot-no">08</span>
+        <div class="knot-title">
+          <h2>パロマーノット<span class="en">Palomar Knot</span></h2>
+          <p>結節強度が最強クラスと言われるシンプルなノット。二重の輪が力を分散させるので、PEラインや太物にも安心して使える。</p>
+          <dl class="meta">
+            <div><dt>強度(目安)</dt><dd>約95%</dd></div>
+            <div><dt>用途</dt><dd>フック・ルアー(PE・太物対応)</dd></div>
+            <div><dt>適合ライン</dt><dd>ナイロン / フロロ / PE</dd></div>
+          </dl>
+        </div>
+      </header>
+      <p class="legend">
+        <span><span class="sw" style="--c:#14606B"></span>ライン(二重折り返し)</span>
+        <span><span class="sw" style="--c:#52666D"></span>フック・アイ</span>
+      </p>
+      <ol class="steps">
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="ラインを折り返して二重にしアイに通す図">
+            <path d="M170 71 L48 71 C28 71 28 91 48 91 L170 89" stroke="#14606B" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="176" cy="80" r="17" stroke="#3E5157" stroke-width="5.5"/>
+            <path d="M176 97 L176 132" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M176 132 C176 152 200 154 206 138" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <text x="24" y="122" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">二重に折り返す</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">1</span><p>ラインを<b>20〜30cm折り返して二重</b>にし、その輪をフックのアイに通す。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="ゆるい輪結びを作りフックを輪の中にぶら下げる図">
+            <circle cx="118" cy="88" r="7" stroke="#3E5157" stroke-width="4.5"/>
+            <path d="M118 95 L118 126" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M118 126 C118 148 146 150 152 132" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M152 132 L145 127" stroke="#52666D" stroke-width="5" stroke-linecap="round"/>
+            <path d="M16 60 C56 60 82 62 102 66" stroke="#14606B" stroke-width="8" stroke-linecap="round"/>
+            <path d="M16 78 C54 78 82 76 104 70" stroke="#14606B" stroke-width="8" stroke-linecap="round"/>
+            <path d="M102 66 C96 42 134 38 136 62 C138 86 100 92 104 70" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <text x="26" y="120" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">ゆるい輪結び</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">2</span><p>通した輪で<b>ゆるい輪結び(オーバーハンドノット)を1回</b>つくる。フックは輪の中にぶら下げたまま。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="フックを輪の上から通す図">
+            <path d="M14 58 C50 58 74 60 94 64" stroke="#14606B" stroke-width="8" stroke-linecap="round"/>
+            <path d="M14 76 C48 76 74 74 96 68" stroke="#14606B" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="150" cy="110" r="7" stroke="#3E5157" stroke-width="4.5"/>
+            <path d="M146 104 L122 80" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M122 80 C112 66 124 52 138 58" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M138 58 L133 67" stroke="#52666D" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="112" cy="64" rx="26" ry="22" stroke="#14606B" stroke-width="4"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">3</span><p><b>フックを輪の上から裏へくぐらせる</b>。フックが輪に軽く引っかかる状態にする。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="湿らせて一気に締め込む図">
+            <path d="M16 54 C58 54 94 58 116 64" stroke="#14606B" stroke-width="8" stroke-linecap="round"/>
+            <path d="M16 70 C56 70 92 72 114 68" stroke="#14606B" stroke-width="8" stroke-linecap="round"/>
+            <path d="M114 64 C132 56 138 80 118 76 C106 74 110 64 122 62" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="120" cy="88" r="7" stroke="#3E5157" stroke-width="4.5"/>
+            <path d="M120 95 L120 128" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M120 128 C120 150 148 152 154 134" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M46 44 L24 40" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+            <path d="M104 82 L86 94" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">4</span><p>本線を持ち、結び目を<b>湿らせてから一気に締め込む</b>。輪がアイに寄せられていく。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="完成図">
+            <path d="M16 54 C58 54 94 58 116 64" stroke="#14606B" stroke-width="8" stroke-linecap="round"/>
+            <path d="M16 70 C56 70 92 72 114 68" stroke="#14606B" stroke-width="8" stroke-linecap="round"/>
+            <path d="M114 64 C132 56 138 80 118 76 C106 74 110 64 122 62" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M132 60 L144 56" stroke="#14606B" stroke-width="6" stroke-linecap="round"/>
+            <path d="M138 52 L148 62" stroke="#0E2A33" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="120" cy="88" r="7" stroke="#3E5157" stroke-width="4.5"/>
+            <path d="M120 95 L120 128" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M120 128 C120 150 148 152 154 134" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M154 134 L147 129" stroke="#52666D" stroke-width="5" stroke-linecap="round"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">5</span><p>結び目がアイの真上に締まり、<b>フックは輪から自由に吊り下がる</b>。末端をカットして完成。</p></div>
+        </li>
+      </ol>
+      <aside class="tip"><span class="tip-label">コツ</span>アイの小さいルアーでは、折り返す輪を長め(20cm以上)にすると通しやすい。手順3の「フックを輪に通す」の忘れが一番の失敗ポイント。</aside>
+    <aside class="videos">
+      <span class="tip-label">MOVIE — 動画で学ぶ(外部リンク)</span>
+      <ul>
+          <li><a href="https://www.youtube.com/watch?v=uUpibphGorY" target="_blank" rel="noopener noreferrer">パロマーノット【VARIVASノット大図鑑】<span class="src">出典: VARIVAS TV(株式会社バリバス公式)</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=w6m7zCPgmGI" target="_blank" rel="noopener noreferrer">パロマーノットの結び方。簡単なのに強い釣り糸の結び方。<span class="src">出典: Angler Ghost</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=wtnUBba5VPY" target="_blank" rel="noopener noreferrer">パロマーノット系共通の強く結ぶコツ!!<span class="src">出典: ジギング魂(伝説会長)</span></a></li>
+      </ul>
+    </aside>
+
+    </section>
+
+    <div class="knot-divider" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="4" r="2.4" stroke="#6A838A" stroke-width="2"/>
+        <path d="M12 6.5 L12 15 C12 19.5 17.5 20 19 16.2" stroke="#6A838A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+
+    <section class="knot" id="uni">
+      <header class="knot-head">
+        <span class="knot-no">09</span>
+        <div class="knot-title">
+          <h2>ユニノット<span class="en">Uni Knot</span></h2>
+          <p>結び・結束・ループ作りと使える万能ノット。巻き数と締め方を変えるだけで用途に合わせられる。ユニバーサルの名のとおり、まず持っておきたい一手。</p>
+          <dl class="meta">
+            <div><dt>強度(目安)</dt><dd>約85〜90%</dd></div>
+            <div><dt>用途</dt><dd>結び / 結束 / ループ</dd></div>
+            <div><dt>適合ライン</dt><dd>ナイロン / フロロ / PE</dd></div>
+          </dl>
+        </div>
+      </header>
+      <p class="legend">
+        <span><span class="sw" style="--c:#14606B"></span>本線</span>
+        <span><span class="sw" style="--c:#C2412F"></span>末端(タグエンド)</span>
+      </p>
+      <ol class="steps">
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="末端をアイに通す図">
+            <path d="M16 128 C38 108 54 88 60 74" stroke="#14606B" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="64" cy="64" r="12" stroke="#3E5157" stroke-width="5"/>
+            <path d="M98 104 C80 96 68 82 64 64 C62 54 64 46 70 38" stroke="#C2412F" stroke-width="7" stroke-linecap="round"/>
+            <text x="104" y="118" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#9A3222">末端</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">1</span><p>末端を、<b>アイの手前側から向こうへ通す</b>。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="末端を返して輪を作る図">
+            <circle cx="56" cy="44" r="10" stroke="#3E5157" stroke-width="4.5"/>
+            <path d="M58 54 C72 86 90 110 116 132" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M64 50 C78 84 94 108 120 130" stroke="#C2412F" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="94" cy="56" r="15" stroke="#14606B" stroke-width="3.5"/>
+            <text x="116" y="44" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">輪</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">2</span><p>通した末端を本線に沿って手前に返し、交差点の上に<b>輪をつくる</b>。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="輪と本線を巻き込んで5〜6回巻く図">
+            <circle cx="56" cy="44" r="10" stroke="#3E5157" stroke-width="4.5"/>
+            <path d="M58 54 C72 86 90 110 116 132" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M64 50 C78 84 94 108 120 130" stroke="#C2412F" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="94" cy="56" r="15" stroke="#14606B" stroke-width="3.5"/>
+            <path d="M76 80 L116 66" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M78 92 L118 78" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M80 104 L120 90" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M82 116 L122 102" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M84 128 L124 114" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">3</span><p>末端が<b>輪と本線の2本を巻き込む</b>ように、5〜6回巻き付ける。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="末端を引いて輪を締める図">
+            <circle cx="56" cy="40" r="10" stroke="#3E5157" stroke-width="4.5"/>
+            <path d="M58 50 C76 84 94 110 120 132" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M64 48 C80 82 96 108 122 130" stroke="#C2412F" stroke-width="7" stroke-linecap="round"/>
+            <path d="M74 66 L106 58" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M75 78 L107 70" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M76 90 L108 82" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M77 102 L109 94" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M78 114 L110 106" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M136 142 L120 134" stroke="#C2412F" stroke-width="3" stroke-linecap="round" marker-end="url(#arrP)"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">4</span><p>結び目を湿らせ、<b>末端を引いて輪を締める</b>。バレル状の結び目ができ上がる。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="本線を引いて結び目をアイまで滑らせる図">
+            <circle cx="56" cy="40" r="10" stroke="#3E5157" stroke-width="4.5"/>
+            <path d="M60 56 C84 96 102 120 128 140" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M64 60 L94 52" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M66 72 L96 64" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M68 84 L98 76" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M96 76 L106 78" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M100 68 L110 70" stroke="#0E2A33" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M142 144 L126 136" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">5</span><p><b>本線を引いて</b>結び目をアイまで滑らせ、締め込んで完成。末端をカットする。</p></div>
+        </li>
+      </ol>
+      <aside class="tip"><span class="tip-label">コツ</span>締め込む前に輪のバランスを整える。巻きが重なったり捻れたりしたら、一度緩めて巻き直すのが結局いちばん速い。</aside>
+    <aside class="videos">
+      <span class="tip-label">MOVIE — 動画で学ぶ(外部リンク)</span>
+      <ul>
+          <li><a href="https://www.youtube.com/watch?v=QQe1jksqPxQ" target="_blank" rel="noopener noreferrer">ユニノット【VARIVASノット大図鑑】<span class="src">出典: VARIVAS TV(株式会社バリバス公式)</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=9TP3TWojkYM" target="_blank" rel="noopener noreferrer">ユニノットの結び方【簡単&高強度】<span class="src">出典: POLALOP(ポラロップ公式)</span></a></li>
+      </ul>
+    </aside>
+
+    </section>
+
+    <div class="knot-divider" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="4" r="2.4" stroke="#6A838A" stroke-width="2"/>
+        <path d="M12 6.5 L12 15 C12 19.5 17.5 20 19 16.2" stroke="#6A838A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+
+    <section class="knot" id="saikyo">
+      <header class="knot-head">
+        <span class="knot-no">10</span>
+        <div class="knot-title">
+          <h2>最強結び<span class="en">San Diego Jam Knot</span></h2>
+          <p>サンディエゴジャムノットの日本での呼び名。末端が本線と末端の2本を巻き込むオーバーラップ構造で、PEラインでもほとんど滑らない高強度ノット。</p>
+          <dl class="meta">
+            <div><dt>強度(目安)</dt><dd>約90%</dd></div>
+            <div><dt>用途</dt><dd>サルカン・管付き針結び</dd></div>
+            <div><dt>適合ライン</dt><dd>ナイロン / フロロ / PE</dd></div>
+          </dl>
+        </div>
+      </header>
+      <p class="legend">
+        <span><span class="sw" style="--c:#14606B"></span>本線</span>
+        <span><span class="sw" style="--c:#C2412F"></span>末端(タグエンド)</span>
+        <span><span class="sw" style="--c:#52666D"></span>アイ</span>
+      </p>
+      <ol class="steps">
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="アイにラインを通し末端を本線に沿って垂らす図">
+            <path d="M28 56 C50 52 66 50 76 46 C78 46 80 48 80 52 C80 70 78 90 76 112" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M82 52 C84 70 84 90 84 112" stroke="#C2412F" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="78" cy="42" r="9" stroke="#3E5157" stroke-width="4"/>
+            <path d="M78 51 L78 108" stroke="#52666D" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+            <path d="M78 108 C78 132 112 136 120 114" stroke="#52666D" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+            <text x="26" y="40" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#14606B">本線</text>
+            <text x="92" y="130" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#9A3222">末端</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">1</span><p>ラインを<b>アイに通し</b>、末端を本線に沿って垂らす。末端は10cm以上出す。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="本線と末端の2本を巻き込んで7回巻く図">
+            <circle cx="78" cy="42" r="9" stroke="#3E5157" stroke-width="4"/>
+            <path d="M78 51 C76 70 74 90 72 130" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M86 52 C84 72 82 92 80 130" stroke="#C2412F" stroke-width="7" stroke-linecap="round"/>
+            <path d="M64 70 L100 56" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M64 86 L100 72" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M64 102 L100 88" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M64 118 L100 104" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <text x="106" y="64" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#9A3222">×7</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">2</span><p>末端を、<b>本線と末端の2本を巻き込む</b>ように7回ほど巻き付ける。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="末端をアイの下の輪に通す図">
+            <circle cx="78" cy="42" r="9" stroke="#3E5157" stroke-width="4"/>
+            <path d="M78 51 C76 70 74 90 72 130" stroke="#14606B" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+            <path d="M64 78 L100 64" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M64 94 L100 80" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M64 110 L100 96" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="80" cy="56" r="10" stroke="#14606B" stroke-width="3.5"/>
+            <path d="M82 110 C84 92 86 74 84 60 C84 54 88 50 96 48 L120 46" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <text x="126" y="66" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">アイの下の輪へ</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">3</span><p>末端を、<b>アイのすぐ下に残っている輪</b>に通す。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="湿らせて締め込む図">
+            <circle cx="78" cy="46" r="9" stroke="#3E5157" stroke-width="4"/>
+            <path d="M78 55 C74 80 70 104 66 130" stroke="#14606B" stroke-width="8" stroke-linecap="round"/>
+            <path d="M68 66 L94 58" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M68 80 L94 72" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M68 94 L94 86" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M44 122 L58 112" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+            <path d="M112 118 L98 112" stroke="#C2412F" stroke-width="3" stroke-linecap="round" marker-end="url(#arrP)"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">4</span><p>結び目を<b>湿らせてから</b>、本線を引いて締め込む。アイに結び目が寄る。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="完成図">
+            <circle cx="78" cy="46" r="9" stroke="#3E5157" stroke-width="4"/>
+            <path d="M78 55 C74 80 70 104 66 130" stroke="#14606B" stroke-width="8" stroke-linecap="round"/>
+            <path d="M68 66 L94 58" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M68 80 L94 72" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M68 94 L94 86" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M90 96 L98 100" stroke="#C2412F" stroke-width="6" stroke-linecap="round"/>
+            <path d="M92 92 L102 102" stroke="#0E2A33" stroke-width="2.5" stroke-linecap="round"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">5</span><p>末端を<b>3mmほど残してカット</b>。オーバーラップ巻きの結び目は、PEでも滑りにくい。</p></div>
+        </li>
+      </ol>
+      <aside class="tip"><span class="tip-label">コツ</span>巻くときは2本のラインが重ならないように、指で押さえながら整える。締め込む前に結び目の形を整えておくと強度が安定する。</aside>
+    <aside class="videos">
+      <span class="tip-label">MOVIE — 動画で学ぶ(外部リンク)</span>
+      <ul>
+          <li class="vnote">収録動画のURLを直接確認できなかったため、検索リンクを載せています → <a href="https://www.youtube.com/results?search_query=%E6%9C%80%E5%BC%B7%E7%B5%90%E3%81%B3+%E7%B5%90%E3%81%B3%E6%96%B9+%E3%82%B5%E3%83%AB%E3%82%AB%E3%83%B3" target="_blank" rel="noopener noreferrer">YouTubeで「最強結び 結び方」を検索</a></li>
+      </ul>
+    </aside>
+
+    </section>
+    <div class="knot-divider" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="4" r="2.4" stroke="#6A838A" stroke-width="2"/>
+        <path d="M12 6.5 L12 15 C12 19.5 17.5 20 19 16.2" stroke="#6A838A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+
+
+  <!-- ================= GYOSHI ================= -->
+    <section class="knot" id="gyoshi">
+      <header class="knot-head">
+        <span class="knot-no">11</span>
+        <div class="knot-title">
+          <h2>漁師結び<span class="en">Fisherman's Knot</span></h2>
+          <p>2つの輪結びを向かい合わせに噛ませる、もっとも速いライン同士の結束。強度は控えめだが、仕掛けの応急処置やエダス作り、素早い組み替えで活躍する。</p>
+          <dl class="meta">
+            <div><dt>強度(目安)</dt><dd>約60〜70%</dd></div>
+            <div><dt>用途</dt><dd>ライン同士の簡易結束</dd></div>
+            <div><dt>適合ライン</dt><dd>ナイロン(同程度の太さ)</dd></div>
+          </dl>
+        </div>
+      </header>
+      <p class="legend">
+        <span><span class="sw" style="--c:#14606B"></span>ラインA</span>
+        <span><span class="sw" style="--c:#C2412F"></span>Aの末端</span>
+        <span><span class="sw" style="--c:#6A838A"></span>ラインB</span>
+        <span><span class="sw" style="--c:#3C5A62"></span>Bの末端</span>
+      </p>
+      <ol class="steps">
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="2本のラインを重ねる図">
+            <path d="M14 100 C50 96 90 92 132 88" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M206 64 C164 68 118 74 76 80" stroke="#6A838A" stroke-width="7" stroke-linecap="round"/>
+            <text x="22" y="124" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#14606B">A</text>
+            <text x="182" y="56" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">B</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">1</span><p>2本のラインを<b>15cmほど並べて重ねる</b>。太さは近いもの同士で。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="Aの末端でBに輪結びを2回作る図">
+            <path d="M14 98 C50 94 84 90 112 87" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M206 62 C176 65 146 68 112 71" stroke="#6A838A" stroke-width="7" stroke-linecap="round"/>
+            <path d="M112 87 C122 84 128 78 132 70" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="132" cy="74" r="10" stroke="#C2412F" stroke-width="5.5"/>
+            <path d="M142 70 C146 68 150 68 156 70" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="156" cy="74" r="10" stroke="#C2412F" stroke-width="5.5"/>
+            <path d="M166 74 C172 78 176 84 178 92" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <text x="166" y="116" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#9A3222">輪結び×2</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">2</span><p>ラインAの末端で、ラインBを捕まえて<b>輪結び(オーバーハンドノット)を2回続けて</b>作る。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="Bの末端でもAに輪結びを2回作る図">
+            <path d="M14 98 C40 95 66 92 90 90 L112 88" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M206 62 C176 65 148 68 118 71" stroke="#6A838A" stroke-width="7" stroke-linecap="round"/>
+            <path d="M118 71 C110 76 100 84 94 90" stroke="#3C5A62" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="84" cy="93" r="9" stroke="#3C5A62" stroke-width="5.5"/>
+            <path d="M74 95 C70 96 66 96 60 95" stroke="#3C5A62" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="60" cy="94" r="9" stroke="#3C5A62" stroke-width="5.5"/>
+            <path d="M50 96 C44 98 38 102 34 108" stroke="#3C5A62" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M112 87 C122 84 128 78 132 70" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="132" cy="74" r="10" stroke="#C2412F" stroke-width="5.5"/>
+            <circle cx="156" cy="74" r="10" stroke="#C2412F" stroke-width="5.5"/>
+            <path d="M166 74 C172 78 176 84 178 92" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <text x="30" y="132" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#3C5A62">逆側も×2</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">3</span><p>ラインBの末端でも、ラインAに<b>輪結びを2回</b>作る。Aの輪結びと向かい合わせになる位置に。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="両側を引いて結び目を突き合わせる図">
+            <path d="M14 100 C44 96 68 92 88 88" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M86 94 L92 78" stroke="#3C5A62" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M92 93 L98 77" stroke="#3C5A62" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M98 92 L104 76" stroke="#3C5A62" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M206 62 C176 66 148 70 128 74" stroke="#6A838A" stroke-width="7" stroke-linecap="round"/>
+            <path d="M116 80 L122 64" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M122 79 L128 63" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M128 78 L134 62" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M30 118 L16 112" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+            <path d="M190 44 L176 50" stroke="#6A838A" stroke-width="3" stroke-linecap="round" marker-end="url(#arrS)"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">4</span><p>結び目を湿らせ、両側の本線を引いて<b>2つの結び目を中央で突き合わせる</b>ように締める。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="完成図">
+            <path d="M14 100 C48 96 72 92 88 88" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M86 94 L92 78" stroke="#3C5A62" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M92 93 L98 77" stroke="#3C5A62" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M206 62 C178 66 150 70 134 74" stroke="#6A838A" stroke-width="7" stroke-linecap="round"/>
+            <path d="M124 80 L130 64" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M130 79 L136 63" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M102 72 L108 80" stroke="#0E2A33" stroke-width="2.5" stroke-linecap="round"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">5</span><p>末端を<b>数mm残してカット</b>。引き合う2つの結び目が互いをロックしてほどけない。</p></div>
+        </li>
+      </ol>
+      <aside class="tip"><span class="tip-label">コツ</span>輪結びは2回とも同じ向きに作る。大物がかかる場所では、この結びではなくFGノット改やブラッドノットを選ぶ。</aside>
+    <aside class="videos">
+      <span class="tip-label">MOVIE — 動画で学ぶ(外部リンク)</span>
+      <ul>
+          <li><a href="https://www.youtube.com/watch?v=QRCkeTVmvHs" target="_blank" rel="noopener noreferrer">漁師結びの結び方<span class="src">出典: ジギング魂(記事『4つもある「漁師結び」の中の最強ノット』収録動画)</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=rpjBhM8pfpM" target="_blank" rel="noopener noreferrer">完全結び(漁師結び)【VARIVASノット大図鑑】<span class="src">出典: VARIVAS TV(株式会社バリバス公式)</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=z7mO-YeAAPo" target="_blank" rel="noopener noreferrer">漁師結びの結び方<span class="src">出典: SUNLINE(サンライン公式)</span></a></li>
+      </ul>
+    </aside>
+
+    </section>
+    <div class="knot-divider" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="4" r="2.4" stroke="#6A838A" stroke-width="2"/>
+        <path d="M12 6.5 L12 15 C12 19.5 17.5 20 19 16.2" stroke="#6A838A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+
+
+  <section class="cat" id="cat-hook">
+      <p class="cat-label">TYPE C — HOOK TIE</p>
+      <h2>リーダー・ハリス × 釣針<span class="en">HARIS × HOOK SHANK</span></h2>
+      <p class="cat-desc">針の軸にハリスを直接巻き付ける軸結び。アイに通さないため、管付き針はもちろん軸だけの針にも使える。外掛けと内掛けの違いは、ハリスの収まりと締め方だ。</p>
+    </section>
+
+
+  <!-- ================= SOTOGAKE ================= -->
+    <section class="knot" id="sotogake">
+      <header class="knot-head">
+        <span class="knot-no">12</span>
+        <div class="knot-title">
+          <h2>外掛け結び<span class="en">Outside Snell</span></h2>
+          <p>ハリスを針の軸に直接巻き付ける伝統的な軸結び。アイに通さないので管付き針以外の針にも使え、結び目が軸の外側に収まる。ほどきやすさも魅力。</p>
+          <dl class="meta">
+            <div><dt>強度(目安)</dt><dd>約90%</dd></div>
+            <div><dt>用途</dt><dd>針の軸にハリスを結ぶ</dd></div>
+            <div><dt>適合ライン</dt><dd>ハリス(ナイロン / フロロ)</dd></div>
+          </dl>
+        </div>
+      </header>
+      <p class="legend">
+        <span><span class="sw" style="--c:#14606B"></span>本ハリス(竿側)</span>
+        <span><span class="sw" style="--c:#C2412F"></span>ハリス末端</span>
+        <span><span class="sw" style="--c:#52666D"></span>針</span>
+      </p>
+      <ol class="steps">
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="ハリスを針の軸に沿わせる図">
+            <circle cx="70" cy="28" r="8" stroke="#3E5157" stroke-width="4"/>
+            <path d="M70 36 L70 104" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M70 104 C70 128 104 132 112 110" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M112 110 L104 105" stroke="#52666D" stroke-width="5" stroke-linecap="round"/>
+            <path d="M18 28 C42 26 58 32 64 44 L64 118" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M76 48 L76 120" stroke="#C2412F" stroke-width="7" stroke-linecap="round"/>
+            <text x="18" y="54" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#14606B">本ハリス</text>
+            <text x="86" y="132" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#9A3222">末端</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">1</span><p>本ハリスを<b>針の軸に沿わせ</b>、末端も軸に沿って針先側へ垂らす。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="末端を軸とハリスに5〜6回巻く図">
+            <circle cx="70" cy="28" r="8" stroke="#3E5157" stroke-width="4"/>
+            <path d="M70 36 L70 104" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M70 104 C70 128 104 132 112 110" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M112 110 L104 105" stroke="#52666D" stroke-width="5" stroke-linecap="round"/>
+            <path d="M18 28 C42 26 58 32 64 44 L64 118" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M58 112 L90 100" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 96 L90 84" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 80 L90 68" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 64 L90 52" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <text x="100" y="66" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#9A3222">5〜6回</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">2</span><p>末端を、<b>軸と本ハリスの2本に5〜6回</b>巻き付ける(アイの方向へ向かって)。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="末端を根元の輪に通す図">
+            <circle cx="70" cy="28" r="8" stroke="#3E5157" stroke-width="4"/>
+            <path d="M70 36 L70 104" stroke="#52666D" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+            <path d="M70 104 C70 128 104 132 112 110" stroke="#52666D" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+            <path d="M18 28 C42 26 58 32 64 44 L64 118" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M58 64 L90 52" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 78 L90 66" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 92 L90 80" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="70" cy="44" r="9" stroke="#14606B" stroke-width="3.5"/>
+            <path d="M74 96 C76 80 78 64 76 52 C75 46 72 42 68 38 C62 32 54 30 46 30" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <text x="112" y="52" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">根元の輪へ</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">3</span><p>末端を、<b>軸の根元に残った輪</b>(本ハリスと軸の間)に通す。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="本ハリスを引いて締める図">
+            <circle cx="70" cy="28" r="8" stroke="#3E5157" stroke-width="4"/>
+            <path d="M70 36 L70 104" stroke="#52666D" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+            <path d="M70 104 C70 128 104 132 112 110" stroke="#52666D" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+            <path d="M18 28 C42 26 58 32 66 42 L66 116" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M58 68 L88 58" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 82 L88 72" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 96 L88 86" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M34 20 L48 26" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+            <text x="112" y="110" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">本ハリスを引く</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">4</span><p><b>本ハリスを引いて</b>締め込む。ハリスは軸の<b>外側</b>に沿って収まる。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="完成図">
+            <circle cx="70" cy="28" r="8" stroke="#3E5157" stroke-width="4"/>
+            <path d="M70 36 L70 104" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M70 104 C70 128 104 132 112 110" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M112 110 L104 105" stroke="#52666D" stroke-width="5" stroke-linecap="round"/>
+            <path d="M18 28 C42 26 58 32 66 42 L66 116" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M58 68 L88 58" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 82 L88 72" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 96 L88 86" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M76 100 L78 110" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M72 108 L82 106" stroke="#0E2A33" stroke-width="2.5" stroke-linecap="round"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">5</span><p>末端を<b>2〜3mm残してカット</b>。外掛けはほどきやすいので、針の使い回しにも向く。</p></div>
+        </li>
+      </ol>
+      <aside class="tip"><span class="tip-label">コツ</span>締め込む前に巻きを指で押さえて整える。軸に対してハリスが「外側」に来ているか、引く前に確認する。</aside>
+    <aside class="videos">
+      <span class="tip-label">MOVIE — 動画で学ぶ(外部リンク)</span>
+      <ul>
+          <li><a href="https://www.youtube.com/watch?v=F6agqymRaE8" target="_blank" rel="noopener noreferrer">外掛け結び【VARIVASノット大図鑑】<span class="src">出典: VARIVAS TV(株式会社バリバス公式)</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=NwY7nCQAoK8" target="_blank" rel="noopener noreferrer">外掛け結びの結び方<span class="src">出典: SUNLINE(サンライン公式)</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=tbfLzqMmTG4" target="_blank" rel="noopener noreferrer">【簡単】外掛け結び【針結び】<span class="src">出典: みらたき。ch【釣り&Camp】</span></a></li>
+      </ul>
+    </aside>
+
+    </section>
+    <div class="knot-divider" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="4" r="2.4" stroke="#6A838A" stroke-width="2"/>
+        <path d="M12 6.5 L12 15 C12 19.5 17.5 20 19 16.2" stroke="#6A838A" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+
+
+  <!-- ================= UCHIGAKE ================= -->
+    <section class="knot" id="uchigake">
+      <header class="knot-head">
+        <span class="knot-no">13</span>
+        <div class="knot-title">
+          <h2>内掛け結び<span class="en">Inside Snell</span></h2>
+          <p>外掛けと同じ工程から、通し方と締め方だけを変えた軸結び。ハリスが針の内側に回り込んで軸に密着し、強度は外掛けよりやや上といわれる。</p>
+          <dl class="meta">
+            <div><dt>強度(目安)</dt><dd>約90〜95%</dd></div>
+            <div><dt>用途</dt><dd>針の軸にハリスを結ぶ</dd></div>
+            <div><dt>適合ライン</dt><dd>ハリス(ナイロン / フロロ)</dd></div>
+          </dl>
+        </div>
+      </header>
+      <p class="legend">
+        <span><span class="sw" style="--c:#14606B"></span>本ハリス(竿側)</span>
+        <span><span class="sw" style="--c:#C2412F"></span>ハリス末端</span>
+        <span><span class="sw" style="--c:#52666D"></span>針</span>
+      </p>
+      <ol class="steps">
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="ハリスを針の軸に沿わせる図">
+            <circle cx="70" cy="28" r="8" stroke="#3E5157" stroke-width="4"/>
+            <path d="M70 36 L70 104" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M70 104 C70 128 104 132 112 110" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M112 110 L104 105" stroke="#52666D" stroke-width="5" stroke-linecap="round"/>
+            <path d="M18 28 C42 26 58 32 64 44 L64 118" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M76 48 L76 120" stroke="#C2412F" stroke-width="7" stroke-linecap="round"/>
+            <text x="18" y="54" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#14606B">本ハリス</text>
+            <text x="86" y="132" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#9A3222">末端</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">1</span><p>外掛けと同じく、<b>本ハリスと末端を軸に沿わせる</b>。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="末端を軸とハリスに5〜6回巻く図">
+            <circle cx="70" cy="28" r="8" stroke="#3E5157" stroke-width="4"/>
+            <path d="M70 36 L70 104" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M70 104 C70 128 104 132 112 110" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M112 110 L104 105" stroke="#52666D" stroke-width="5" stroke-linecap="round"/>
+            <path d="M18 28 C42 26 58 32 64 44 L64 118" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M58 112 L90 100" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 96 L90 84" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 80 L90 68" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 64 L90 52" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <text x="100" y="66" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#9A3222">5〜6回</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">2</span><p>末端を、<b>軸と本ハリスの2本に5〜6回</b>巻き付ける。ここまで外掛けと同じ。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="末端を輪に裏側から通す図">
+            <circle cx="70" cy="28" r="8" stroke="#3E5157" stroke-width="4"/>
+            <path d="M70 36 L70 104" stroke="#52666D" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+            <path d="M70 104 C70 128 104 132 112 110" stroke="#52666D" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+            <path d="M18 28 C42 26 58 32 64 44 L64 118" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M58 64 L90 52" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 78 L90 66" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 92 L90 80" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="70" cy="44" r="9" stroke="#14606B" stroke-width="3.5"/>
+            <path d="M74 96 C84 84 90 68 88 56 C86 46 78 42 70 44 C64 46 60 52 58 58" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <text x="104" y="96" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">裏側から通す</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">3</span><p>末端を<b>輪の裏側から通す</b>。外掛けとは逆向きに入れるのがポイント。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="末端を引いて締めハリスを内側に回り込ませる図">
+            <circle cx="70" cy="28" r="8" stroke="#3E5157" stroke-width="4"/>
+            <path d="M70 36 L70 104" stroke="#52666D" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+            <path d="M70 104 C70 128 104 132 112 110" stroke="#52666D" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+            <path d="M20 32 C46 30 62 34 72 44 C76 50 76 60 76 72 L76 118" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M58 68 L88 58" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 82 L88 72" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 96 L88 86" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M96 124 L84 116" stroke="#C2412F" stroke-width="3" stroke-linecap="round" marker-end="url(#arrP)"/>
+            <path d="M34 20 L48 26" stroke="#14606B" stroke-width="3" stroke-linecap="round" marker-end="url(#arrT)"/>
+            <text x="104" y="106" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#6A838A">内側へ回り込む</text>
+          </svg></figure>
+          <div class="step-body"><span class="no">4</span><p><b>末端を引いて仮締め</b>し、本ハリスを引いて本締め。ハリスが軸の<b>内側</b>に回り込む。</p></div>
+        </li>
+        <li class="step">
+          <figure><svg viewBox="0 0 220 160" fill="none" role="img" aria-label="完成図">
+            <circle cx="70" cy="28" r="8" stroke="#3E5157" stroke-width="4"/>
+            <path d="M70 36 L70 104" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M70 104 C70 128 104 132 112 110" stroke="#52666D" stroke-width="7" stroke-linecap="round"/>
+            <path d="M112 110 L104 105" stroke="#52666D" stroke-width="5" stroke-linecap="round"/>
+            <path d="M20 32 C46 30 62 34 72 44 C76 50 76 60 76 72 L76 118" stroke="#14606B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M58 68 L88 58" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 82 L88 72" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M58 96 L88 86" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M82 100 L84 110" stroke="#C2412F" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M78 108 L88 106" stroke="#0E2A33" stroke-width="2.5" stroke-linecap="round"/>
+          </svg></figure>
+          <div class="step-body"><span class="no">5</span><p>末端を<b>2〜3mm残してカット</b>。ハリスが軸に密着する内掛けは、大物用の結びとして人気。</p></div>
+        </li>
+      </ol>
+      <aside class="tip"><span class="tip-label">コツ</span>内側に回り込んだハリスが捻れていないか指で確認する。捻れがあるまま締めると、結び目が甘くなる。</aside>
+    <aside class="videos">
+      <span class="tip-label">MOVIE — 動画で学ぶ(外部リンク)</span>
+      <ul>
+          <li><a href="https://www.youtube.com/watch?v=ijxVYmvdqUk" target="_blank" rel="noopener noreferrer">内掛け結び【VARIVASノット大図鑑】<span class="src">出典: VARIVAS TV(株式会社バリバス公式)</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=aJml0AnJMmM" target="_blank" rel="noopener noreferrer">内掛け結びの結び方<span class="src">出典: SUNLINE(サンライン公式)</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=JtWHHg79AjQ" target="_blank" rel="noopener noreferrer">釣り針の結び方【スネルノット】【内掛け結び】【ハリス】<span class="src">出典: フィッシングギャング WILD HOOK</span></a></li>
+      </ul>
+    </aside>
+
+    </section>
+
+
+  </div>
+
+  <!-- ================= COMMON TIPS ================= -->
+  <section class="tips" aria-label="ノット共通の基本">
+    <h3>どのノットでも効く、3つの基本</h3>
+    <p class="tips-sub">結び方そのものより、この3つを守るかどうかで強度は大きく変わる。</p>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <span class="no">RULE 01</span>
+        <h4>濡らしてから締める</h4>
+        <p>摩擦熱はライン最大の敵。締め込みの直前に、必ず結び目を水か唾液で濡らしてから引く。</p>
+      </div>
+      <div class="tip-card">
+        <span class="no">RULE 02</span>
+        <h4>末端は3〜5mm残してカット</h4>
+        <p>切りすぎるとほどける。PEラインの末端は焼き止め(先端をライターで1〜2秒溶かす)とほどけ防止になる。</p>
+      </div>
+      <div class="tip-card">
+        <span class="no">RULE 03</span>
+        <h4>本番前に必ず引っ張る</h4>
+        <p>本線と末端の両方を、体重をかける勢いで引いて確認。結び目に傷や緩みがあれば、躊躇せず結び直す。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  このページの結びの図はすべてオリジナルのイラストです。強度の数値はライン素材・太さ・条件により変動する目安です。<br>
+  掲載の動画リンクは、各チャンネル・企業が公式公開しているYouTube動画への外部リンクです(掲載時点のURL)。<br>
+  ノット手帖 — Fishing Knot Field Manual
+</footer>
+
+</body>
+</html>

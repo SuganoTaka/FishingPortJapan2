@@ -23,6 +23,7 @@ interface AppShellProps {
   googleApiKey?: string;
   googleMapId?: string;
   windtideUrl?: string;
+  notebookUrl?: string;
 }
 
 const KIND_TYPE_CODES = {
@@ -63,6 +64,7 @@ export default function AppShell({
   googleApiKey = "",
   googleMapId = "DEMO_MAP_ID",
   windtideUrl = "",
+  notebookUrl = "/fishing-knots/index.html",
 }: AppShellProps) {
   const [dataset, setDataset] = useState<PortDataset | null>(null);
   const [shopData, setShopData] = useState<ShopDataset | null>(null);
@@ -379,6 +381,25 @@ export default function AppShell({
               </svg>
               {locating ? "取得中…" : "現在地"}
             </button>
+            <a
+              href={notebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="ノット手帖（釣り糸の結び方ガイド）を開く"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-teal text-teal text-[11.5px] hover:bg-teal hover:text-paper-2 transition-colors"
+            >
+              <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M4 2.5c2 0 2 2.6 4 2.6s2-2.6 4-2.6 2 2.6 2 2.6-2 2.6-4 2.6-4 2.6-4 2.6 2 2.6 4 2.6 4-2.6 4-2.6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.3"
+                  strokeLinecap="round"
+                />
+                <circle cx="8" cy="8" r="1.1" fill="currentColor" />
+              </svg>
+              ノット手帖
+            </a>
             <button
               type="button"
               onClick={() => setListOpen(true)}
