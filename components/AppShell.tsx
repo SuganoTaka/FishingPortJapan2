@@ -7,7 +7,6 @@ import PortDetail from "./PortDetail";
 import ShopDetail from "./ShopDetail";
 import { haversineKm } from "@/lib/geo";
 import { jstNowLocal } from "@/lib/tide";
-import { MONTH_LABEL } from "@/lib/fish";
 import { portTitle } from "@/lib/port";
 import type {
   FishDataset,
@@ -24,6 +23,7 @@ interface AppShellProps {
   googleMapId?: string;
   windtideUrl?: string;
   notebookUrl?: string;
+  shikakeUrl?: string;
 }
 
 const KIND_TYPE_CODES = {
@@ -65,6 +65,7 @@ export default function AppShell({
   googleMapId = "DEMO_MAP_ID",
   windtideUrl = "",
   notebookUrl = "/fishing-knots/index.html",
+  shikakeUrl = "/shikake/index.html",
 }: AppShellProps) {
   const [dataset, setDataset] = useState<PortDataset | null>(null);
   const [shopData, setShopData] = useState<ShopDataset | null>(null);
@@ -338,8 +339,8 @@ export default function AppShell({
   return (
     <div className="h-dvh flex flex-col overflow-hidden bg-paper">
       <header className="shrink-0 h-[var(--header-h)] border-b border-ink/15 bg-paper-2/95 backdrop-blur-sm z-[950]">
-        <div className="h-full px-3 sm:px-4 flex items-center gap-3">
-          <div className="flex items-center gap-2 text-ink">
+        <div className="h-full px-2.5 sm:px-4 flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 text-ink whitespace-nowrap">
             <BrandMark />
             <div className="leading-none">
               <span className="font-display text-[17px] tracking-[0.02em]">潮見帖</span>
@@ -364,29 +365,27 @@ export default function AppShell({
             </span>
           </span>
 
-          <div className="ml-auto flex items-center gap-2">
-            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-1 border border-rule text-[10.5px] text-ink-2">
-              <span className="text-ink-3">今月</span>
-              <span className="num">{MONTH_LABEL[currentMonth - 1]}</span>
-            </span>
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={locate}
               disabled={locating}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-ink/30 text-[11.5px] hover:border-ink hover:bg-paper transition-colors disabled:opacity-50"
+              aria-label={locating ? "現在地を取得中" : "現在地を取得"}
+              title={locating ? "現在地を取得中" : "現在地を取得"}
+              className="inline-flex shrink-0 items-center gap-1.5 px-2 sm:px-2.5 py-1.5 border border-ink/30 text-[11.5px] whitespace-nowrap hover:border-ink hover:bg-paper transition-colors disabled:opacity-50"
             >
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                 <circle cx="6" cy="6" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.2" />
                 <path d="M6 0.8v2M6 9.2v2M0.8 6h2M9.2 6h2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
               </svg>
-              {locating ? "取得中…" : "現在地"}
+              <span className="hidden sm:inline">{locating ? "取得中…" : "現在地"}</span>
             </button>
             <a
               href={notebookUrl}
               target="_blank"
               rel="noopener noreferrer"
               title="ノット手帖（釣り糸の結び方ガイド）を開く"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-teal text-teal text-[11.5px] hover:bg-teal hover:text-paper-2 transition-colors"
+              className="inline-flex shrink-0 items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 border border-teal text-teal text-[10.5px] sm:text-[11.5px] whitespace-nowrap hover:bg-teal hover:text-paper-2 transition-colors"
             >
               <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true">
                 <path
@@ -400,10 +399,29 @@ export default function AppShell({
               </svg>
               ノット手帖
             </a>
+            <a
+              href={shikakeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="仕掛帖（仕掛けの組み方ガイド）を開く"
+              className="inline-flex shrink-0 items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 border border-teal text-teal text-[10.5px] sm:text-[11.5px] whitespace-nowrap hover:bg-teal hover:text-paper-2 transition-colors"
+            >
+              <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true">
+                <path
+                  d="M3.5 2.5v6.2a2.4 2.4 0 0 0 4.8 0V5.3a1.2 1.2 0 0 0-2.4 0v5.6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.3"
+                  strokeLinecap="round"
+                />
+                <path d="M8.3 13.6l1.6-1.5M8.3 13.6l-.1-2.1" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+              </svg>
+              仕掛帖
+            </a>
             <button
               type="button"
               onClick={() => setListOpen(true)}
-              className="lg:hidden px-2.5 py-1.5 bg-ink text-paper-2 text-[11.5px]"
+              className="lg:hidden shrink-0 px-2 sm:px-2.5 py-1.5 bg-ink text-paper-2 text-[11px] sm:text-[11.5px] whitespace-nowrap"
             >
               一覧
             </button>
